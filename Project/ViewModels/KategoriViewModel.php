@@ -1,9 +1,12 @@
 <?php
 
+// ViewModel ini menjembatani KategoriModel dengan tampilan HTML untuk data kategori game
 class KategoriViewModel
 {
+    // Menyimpan instance KategoriModel ke properti $model
     public function __construct(private KategoriModel $model) {}
 
+    // Menyiapkan baris tabel HTML dari seluruh data kategori lalu menampilkannya ke view list
     public function renderList(string $viewPath): string
     {
         $kategoris = $this->model->getAll();
@@ -32,6 +35,7 @@ class KategoriViewModel
         ]);
     }
 
+    // Menyiapkan form tambah atau edit kategori (jika $id diberikan, isi form dengan data lama)
     public function renderForm(string $viewPath, ?int $id = null): string
     {
         $kategori = $id !== null ? $this->model->getById($id) : null;
@@ -52,21 +56,25 @@ class KategoriViewModel
         ]);
     }
 
+    // Meneruskan permintaan tambah kategori ke Model
     public function addKategori(string $namaKategori, string $deskripsi): bool
     {
         return $this->model->create($namaKategori, $deskripsi);
     }
 
+    // Meneruskan permintaan ubah kategori ke Model
     public function updateKategori(int $id, string $namaKategori, string $deskripsi): bool
     {
         return $this->model->update($id, $namaKategori, $deskripsi);
     }
 
+    // Meneruskan permintaan hapus kategori ke Model
     public function deleteKategori(int $id): bool
     {
         return $this->model->delete($id);
     }
 
+    // Mengisi placeholder {{...}} di template HTML lalu membungkusnya ke dalam layout.html
     private function renderView(string $viewPath, string $pageTitle, array $bindings): string
     {
         $content = str_replace(array_keys($bindings), array_values($bindings), (string) file_get_contents($viewPath));
@@ -79,6 +87,7 @@ class KategoriViewModel
         );
     }
 
+    // Mengamankan teks agar karakter khusus HTML tidak dieksekusi sebagai script (mencegah XSS)
     private function escape(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');

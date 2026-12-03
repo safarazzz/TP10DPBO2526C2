@@ -1,9 +1,12 @@
 <?php
 
+// ViewModel ini menjembatani PembuatModel dengan tampilan HTML untuk data pembuat game
 class PembuatViewModel
 {
+    // Menyimpan instance PembuatModel ke properti $model
     public function __construct(private PembuatModel $model) {}
 
+    // Menyiapkan baris tabel HTML dari seluruh data pembuat lalu menampilkannya ke view list
     public function renderList(string $viewPath): string
     {
         $pembuats = $this->model->getAll();
@@ -36,6 +39,7 @@ class PembuatViewModel
         ]);
     }
 
+    // Menyiapkan form tambah atau edit pembuat (jika $id diberikan, isi form dengan data lama)
     public function renderForm(string $viewPath, ?int $id = null): string
     {
         $pembuat = $id !== null ? $this->model->getById($id) : null;
@@ -60,21 +64,25 @@ class PembuatViewModel
         ]);
     }
 
+    // Meneruskan permintaan tambah data pembuat ke Model
     public function addPembuat(string $namaPembuat, string $negara, int $tahunBerdiri, string $pendiri): bool
     {
         return $this->model->create($namaPembuat, $negara, $tahunBerdiri, $pendiri);
     }
 
+    // Meneruskan permintaan ubah data pembuat ke Model
     public function updatePembuat(int $id, string $namaPembuat, string $negara, int $tahunBerdiri, string $pendiri): bool
     {
         return $this->model->update($id, $namaPembuat, $negara, $tahunBerdiri, $pendiri);
     }
 
+    // Meneruskan permintaan hapus data pembuat ke Model
     public function deletePembuat(int $id): bool
     {
         return $this->model->delete($id);
     }
 
+    // Mengisi placeholder {{...}} di template HTML lalu membungkusnya ke dalam layout.html
     private function renderView(string $viewPath, string $pageTitle, array $bindings): string
     {
         $content = str_replace(array_keys($bindings), array_values($bindings), (string) file_get_contents($viewPath));
@@ -87,6 +95,7 @@ class PembuatViewModel
         );
     }
 
+    // Mengamankan teks agar karakter khusus HTML tidak dieksekusi sebagai script (mencegah XSS)
     private function escape(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');

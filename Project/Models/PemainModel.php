@@ -1,9 +1,12 @@
 <?php
 
+// Model ini bertugas mengurus semua transaksi data untuk tabel pemain
 class PemainModel
 {
+    // Menyimpan koneksi database PDO ke properti $db secara otomatis
     public function __construct(private PDO $db) {}
 
+    // Mengambil semua data pemain beserta judul game favoritnya lewat JOIN
     public function getAll(): array
     {
         $query = 'SELECT pm.id, pm.id_game_favorit, pm.nama_pemain, pm.username, pm.email,
@@ -14,6 +17,7 @@ class PemainModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // Mengambil satu data pemain berdasarkan ID untuk kebutuhan form edit
     public function getById(int $id): ?array
     {
         $stmt = $this->db->prepare(
@@ -26,6 +30,7 @@ class PemainModel
         return $row !== false ? $row : null;
     }
 
+    // Menambahkan data pemain baru beserta game favoritnya
     public function create(int $idGameFavorit, string $namaPemain, string $username, string $email): bool
     {
         $stmt = $this->db->prepare(
@@ -40,6 +45,7 @@ class PemainModel
         ]);
     }
 
+    // Memperbarui data pemain berdasarkan ID
     public function update(int $id, int $idGameFavorit, string $namaPemain, string $username, string $email): bool
     {
         $stmt = $this->db->prepare(
@@ -57,6 +63,7 @@ class PemainModel
         ]);
     }
 
+    // Menghapus data pemain berdasarkan ID
     public function delete(int $id): bool
     {
         $stmt = $this->db->prepare('DELETE FROM pemain WHERE id = :id');

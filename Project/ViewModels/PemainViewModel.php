@@ -1,12 +1,15 @@
 <?php
 
+// ViewModel ini menjembatani PemainModel dan GameModel dengan tampilan HTML untuk data pemain
 class PemainViewModel
 {
+    // Membutuhkan PemainModel untuk data pemain dan GameModel untuk daftar pilihan game favorit
     public function __construct(
         private PemainModel $pemainModel,
         private GameModel $gameModel
     ) {}
 
+    // Menyiapkan baris tabel HTML dari seluruh data pemain beserta game favoritnya
     public function renderList(string $viewPath): string
     {
         $pemains = $this->pemainModel->getAll();
@@ -39,6 +42,7 @@ class PemainViewModel
         ]);
     }
 
+    // Menyiapkan form tambah atau edit pemain lengkap dengan dropdown game favorit
     public function renderForm(string $viewPath, ?int $id = null): string
     {
         $pemain = $id !== null ? $this->pemainModel->getById($id) : null;
@@ -46,6 +50,7 @@ class PemainViewModel
 
         $selectedGameId = $isEdit ? (int) $pemain['id_game_favorit'] : null;
 
+        // Menyusun opsi dropdown game dan menandai game favorit yang sedang dipilih saat edit
         $gameOptions = '';
         foreach ($this->gameModel->getAll() as $game) {
             $gameId = (int) $game['id'];
@@ -72,21 +77,25 @@ class PemainViewModel
         ]);
     }
 
+    // Meneruskan permintaan tambah data pemain ke Model
     public function addPemain(int $idGameFavorit, string $namaPemain, string $username, string $email): bool
     {
         return $this->pemainModel->create($idGameFavorit, $namaPemain, $username, $email);
     }
 
+    // Meneruskan permintaan ubah data pemain ke Model
     public function updatePemain(int $id, int $idGameFavorit, string $namaPemain, string $username, string $email): bool
     {
         return $this->pemainModel->update($id, $idGameFavorit, $namaPemain, $username, $email);
     }
 
+    // Meneruskan permintaan hapus data pemain ke Model
     public function deletePemain(int $id): bool
     {
         return $this->pemainModel->delete($id);
     }
 
+    // Mengisi placeholder {{...}} di template HTML lalu membungkusnya ke dalam layout.html
     private function renderView(string $viewPath, string $pageTitle, array $bindings): string
     {
         $content = str_replace(array_keys($bindings), array_values($bindings), (string) file_get_contents($viewPath));
@@ -99,6 +108,7 @@ class PemainViewModel
         );
     }
 
+    // Mengamankan teks agar karakter khusus HTML tidak dieksekusi sebagai script (mencegah XSS)
     private function escape(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');

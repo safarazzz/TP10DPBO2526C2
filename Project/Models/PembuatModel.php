@@ -1,15 +1,19 @@
 <?php
 
+// Model ini bertugas mengurus semua transaksi data untuk tabel pembuat (developer game)
 class PembuatModel
 {
+    // Menyimpan koneksi database PDO ke properti $db secara otomatis
     public function __construct(private PDO $db) {}
 
+    // Mengambil seluruh data pembuat dari database
     public function getAll(): array
     {
         $stmt = $this->db->query('SELECT id, nama_pembuat, negara, tahun_berdiri, pendiri FROM pembuat');
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // Mengambil satu data pembuat berdasarkan ID, atau null jika tidak ditemukan
     public function getById(int $id): ?array
     {
         $stmt = $this->db->prepare('SELECT id, nama_pembuat, negara, tahun_berdiri, pendiri FROM pembuat WHERE id = :id');
@@ -19,6 +23,7 @@ class PembuatModel
         return $row !== false ? $row : null;
     }
 
+    // Menambahkan data pembuat baru ke tabel pembuat
     public function create(string $namaPembuat, string $negara, int $tahunBerdiri, string $pendiri): bool
     {
         $stmt = $this->db->prepare(
@@ -33,6 +38,7 @@ class PembuatModel
         ]);
     }
 
+    // Memperbarui data pembuat yang sudah ada sesuai ID-nya
     public function update(int $id, string $namaPembuat, string $negara, int $tahunBerdiri, string $pendiri): bool
     {
         $stmt = $this->db->prepare(
@@ -49,6 +55,7 @@ class PembuatModel
         ]);
     }
 
+    // Menghapus data pembuat berdasarkan ID
     public function delete(int $id): bool
     {
         $stmt = $this->db->prepare('DELETE FROM pembuat WHERE id = :id');

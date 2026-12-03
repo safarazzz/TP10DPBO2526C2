@@ -1,13 +1,16 @@
 <?php
 
+// ViewModel ini mengelola tampilan, format data, dan upload gambar untuk entitas game
 class GameViewModel
 {
+    // Membutuhkan GameModel serta PembuatModel dan KategoriModel untuk mengisi pilihan dropdown
     public function __construct(
         private GameModel $gameModel,
         private PembuatModel $pembuatModel,
         private KategoriModel $kategoriModel
     ) {}
 
+    // Menyiapkan daftar game lengkap dengan thumbnail gambar dan harga berformat Rupiah
     public function renderList(string $viewPath): string
     {
         $games = $this->gameModel->getAll();
@@ -20,6 +23,7 @@ class GameViewModel
             $kategori = $this->escape((string) $item['nama_kategori']);
             $tahun = (int) $item['tahun_rilis'];
             $hargaInt = (int) $item['harga'];
+            // Jika harga 0 tampilkan "Gratis", selain itu format ke Rupiah
             $harga = $hargaInt === 0 ? 'Gratis' : 'Rp ' . number_format($hargaInt, 0, ',', '.');
             $image = $this->escape((string) $item['image']);
 
@@ -45,6 +49,7 @@ class GameViewModel
         ]);
     }
 
+    // Menyiapkan form tambah atau edit game beserta dropdown pembuat dan kategori
     public function renderForm(string $viewPath, ?int $id = null): string
     {
         $game = $id !== null ? $this->gameModel->getById($id) : null;
@@ -53,6 +58,7 @@ class GameViewModel
         $selectedPembuatId = $isEdit ? (int) $game['id_pembuat'] : null;
         $selectedKategoriId = $isEdit ? (int) $game['id_kategori'] : null;
 
+        // Menyusun opsi dropdown pembuat dan menandai yang sedang dipilih saat edit
         $pembuatOptions = '';
         foreach ($this->pembuatModel->getAll() as $pembuat) {
             $pembuatId = (int) $pembuat['id'];
@@ -61,6 +67,7 @@ class GameViewModel
             $pembuatOptions .= "<option value=\"{$pembuatId}\"{$selected}>{$label}</option>";
         }
 
+        // Menyusun opsi dropdown kategori dan menandai yang sedang dipilih saat edit
         $kategoriOptions = '';
         foreach ($this->kategoriModel->getAll() as $kategori) {
             $kategoriId = (int) $kategori['id'];
@@ -78,6 +85,7 @@ class GameViewModel
         $harga = $isEdit ? $this->escape((string) $game['harga']) : '';
         $image = $isEdit ? $this->escape((string) $game['image']) : '';
 
+        // Saat edit cukup tampilkan preview gambar lama; saat tambah sediakan input upload file
         $imageField = $isEdit
             ? "<div>
                 <label>Gambar Saat Ini:</label>
@@ -101,6 +109,7 @@ class GameViewModel
         ]);
     }
 
+    // Mengunggah gambar ke folder assets terlebih dahulu, lalu menyimpan data game baru ke database
     public function addGame(
         int $idPembuat,
         int $idKategori,
@@ -117,6 +126,7 @@ class GameViewModel
         return $this->gameModel->create($idPembuat, $idKategori, $judulGame, $tahunRilis, $harga, $imagePath);
     }
 
+    // Memperbarui data game lewat Model tanpa menyentuh file gambar
     public function updateGame(
         int $id,
         int $idPembuat,
@@ -128,6 +138,7 @@ class GameViewModel
         return $this->gameModel->update($id, $idPembuat, $idKategori, $judulGame, $tahunRilis, $harga);
     }
 
+    // Memvalidasi ekstensi file gambar dan memindahkannya ke folder Project/assets/
     private function uploadImage(array $imageFile): ?string
     {
         if (!isset($imageFile['error'], $imageFile['tmp_name'], $imageFile['name']) || $imageFile['error'] !== UPLOAD_ERR_OK) {
@@ -145,6 +156,7 @@ class GameViewModel
             mkdir($assetsDir, 0777, true);
         }
 
+        // Memberi akhiran unik agar file upload baru tidak menimpa file yang sudah ada
         $baseName = preg_replace('/[^a-zA-Z0-9_-]/', '_', pathinfo((string) $imageFile['name'], PATHINFO_FILENAME));
         $fileName = ($baseName !== '' ? $baseName : 'game') . '_' . uniqid() . '.' . $ext;
         $targetPath = $assetsDir . '/' . $fileName;
@@ -156,11 +168,13 @@ class GameViewModel
         return 'assets/' . $fileName;
     }
 
+    // Menghapus data game lewat Model
     public function deleteGame(int $id): bool
     {
         return $this->gameModel->delete($id);
     }
 
+    // Mengisi placeholder {{...}} di template HTML lalu membungkusnya ke dalam layout.html
     private function renderView(string $viewPath, string $pageTitle, array $bindings): string
     {
         $content = str_replace(array_keys($bindings), array_values($bindings), (string) file_get_contents($viewPath));
@@ -173,6 +187,7 @@ class GameViewModel
         );
     }
 
+    // Mengamankan teks agar karakter khusus HTML tidak dieksekusi sebagai script (mencegah XSS)
     private function escape(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');

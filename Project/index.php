@@ -1,5 +1,6 @@
 <?php
 
+// Memuat koneksi database, semua Model, dan semua ViewModel
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/Models/PembuatModel.php';
 require_once __DIR__ . '/Models/KategoriModel.php';
@@ -10,9 +11,11 @@ require_once __DIR__ . '/ViewModels/KategoriViewModel.php';
 require_once __DIR__ . '/ViewModels/GameViewModel.php';
 require_once __DIR__ . '/ViewModels/PemainViewModel.php';
 
+// Menentukan halaman (entity) dan aksi (action) dari URL, default-nya menampilkan daftar game
 $entity = $_GET['entity'] ?? 'game';
 $action = $_GET['action'] ?? 'list';
 
+// Routing untuk entitas Game
 if ($entity === 'game') {
     $gameModel = new GameModel($pdo);
     $pembuatModel = new PembuatModel($pdo);
@@ -59,6 +62,7 @@ if ($entity === 'game') {
             echo 'Invalid action.';
             break;
     }
+// Routing untuk entitas Pembuat Game
 } elseif ($entity === 'pembuat') {
     $model = new PembuatModel($pdo);
     $vm = new PembuatViewModel($model);
@@ -100,6 +104,7 @@ if ($entity === 'game') {
             echo 'Invalid action.';
             break;
     }
+// Routing untuk entitas Kategori Game
 } elseif ($entity === 'kategori') {
     $model = new KategoriModel($pdo);
     $vm = new KategoriViewModel($model);
@@ -137,6 +142,7 @@ if ($entity === 'game') {
             echo 'Invalid action.';
             break;
     }
+// Routing untuk entitas Pemain
 } elseif ($entity === 'pemain') {
     $pemainModel = new PemainModel($pdo);
     $gameModel = new GameModel($pdo);

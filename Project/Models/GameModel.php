@@ -1,9 +1,12 @@
 <?php
 
+// Model ini bertugas mengurus semua transaksi data untuk tabel game
 class GameModel
 {
+    // Menyimpan koneksi database PDO ke properti $db secara otomatis
     public function __construct(private PDO $db) {}
 
+    // Mengambil semua data game sekaligus nama pembuat dan nama kategorinya lewat JOIN
     public function getAll(): array
     {
         $query = 'SELECT g.id, g.id_pembuat, g.id_kategori, g.judul_game, g.tahun_rilis, g.harga, g.image,
@@ -15,6 +18,7 @@ class GameModel
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    // Mengambil satu data game berdasarkan ID untuk kebutuhan form edit
     public function getById(int $id): ?array
     {
         $stmt = $this->db->prepare(
@@ -27,6 +31,7 @@ class GameModel
         return $row !== false ? $row : null;
     }
 
+    // Menyimpan data game baru termasuk path gambar hasil upload ke tabel game
     public function create(
         int $idPembuat,
         int $idKategori,
@@ -49,6 +54,7 @@ class GameModel
         ]);
     }
 
+    // Memperbarui informasi game berdasarkan ID tanpa mengubah gambar yang sudah ada
     public function update(
         int $id,
         int $idPembuat,
@@ -73,6 +79,7 @@ class GameModel
         ]);
     }
 
+    // Menghapus data game berdasarkan ID
     public function delete(int $id): bool
     {
         $stmt = $this->db->prepare('DELETE FROM game WHERE id = :id');
