@@ -1,0 +1,15 @@
+<h2>{{form_title}}</h2>
+<form action="{{form_action}}" method="POST">
+    <div>
+        <label for="nama_kategori">Nama Kategori:</label>
+        <input id="nama_kategori" type="text" name="nama_kategori" value="{{nama_kategori}}" required>
+    </div>
+    <div>
+        <label for="deskripsi">Deskripsi:</label>
+        <textarea id="deskripsi" name="deskripsi" rows="3" required>{{deskripsi}}</textarea>
+    </div>
+    <div class="form-actions">
+        <button type="submit">Simpan</button>
+        <a href="index.php?entity=kategori&action=list" class="btn btn-primary">Batal</a>
+    </div>
+</form>

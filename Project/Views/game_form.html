@@ -1,0 +1,34 @@
+<h2>{{form_title}}</h2>
+<form action="{{form_action}}" method="POST" enctype="multipart/form-data">
+    <div>
+        <label for="judul_game">Judul Game:</label>
+        <input id="judul_game" type="text" name="judul_game" value="{{judul_game}}" required>
+    </div>
+    <div>
+        <label for="id_pembuat">Pembuat:</label>
+        <select id="id_pembuat" name="id_pembuat" required>
+            <option value="">Pilih Pembuat</option>
+            {{pembuat_options}}
+        </select>
+    </div>
+    <div>
+        <label for="id_kategori">Kategori:</label>
+        <select id="id_kategori" name="id_kategori" required>
+            <option value="">Pilih Kategori</option>
+            {{kategori_options}}
+        </select>
+    </div>
+    <div>
+        <label for="tahun_rilis">Tahun Rilis:</label>
+        <input id="tahun_rilis" type="number" name="tahun_rilis" value="{{tahun_rilis}}" min="1970" max="2100" required>
+    </div>
+    <div>
+        <label for="harga">Harga (Rp):</label>
+        <input id="harga" type="number" name="harga" value="{{harga}}" min="0" required>
+    </div>
+    {{image_field}}
+    <div class="form-actions">
+        <button type="submit">Simpan</button>
+        <a href="index.php?entity=game&action=list" class="btn btn-primary">Batal</a>
+    </div>
+</form>

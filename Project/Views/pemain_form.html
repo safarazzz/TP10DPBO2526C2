@@ -1,0 +1,26 @@
+<h2>{{form_title}}</h2>
+<form action="{{form_action}}" method="POST">
+    <div>
+        <label for="nama_pemain">Nama Pemain:</label>
+        <input id="nama_pemain" type="text" name="nama_pemain" value="{{nama_pemain}}" required>
+    </div>
+    <div>
+        <label for="username">Username:</label>
+        <input id="username" type="text" name="username" value="{{username}}" required>
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input id="email" type="email" name="email" value="{{email}}" required>
+    </div>
+    <div>
+        <label for="id_game_favorit">Game Favorit:</label>
+        <select id="id_game_favorit" name="id_game_favorit" required>
+            <option value="">Pilih Game Favorit</option>
+            {{game_options}}
+        </select>
+    </div>
+    <div class="form-actions">
+        <button type="submit">Simpan</button>
+        <a href="index.php?entity=pemain&action=list" class="btn btn-primary">Batal</a>
+    </div>
+</form>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{page_title}}</title>
+    <style>
+        :root {
+            --primary: #f5cc9d;
+            --primary-dark: #d99b52;
+            --primary-deep: #8c5319;
+            --secondary: #e3fac3;
+            --secondary-dark: #9ed95b;
+            --secondary-deep: #2f5e11;
+            --surface: #ffffff;
+            --surface-soft: #fff9f2;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e6d3bd;
+            --danger-bg: #fee2e2;
+            --danger-text: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 20px 112px;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--primary);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(227, 250, 195, 0.55) 0%, transparent 32%),
+                radial-gradient(circle at 88% 82%, rgba(255, 255, 255, 0.45) 0%, transparent 36%);
+            color: var(--text);
+            line-height: 1.5;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-decor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .decor-item {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            opacity: 0.58;
+            border-radius: 6px;
+            user-select: none;
+        }
+
+        .footer-grass {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 76px;
+            background-image: url('assets/ui/grass.png');
+            background-repeat: repeat-x;
+            background-position: left bottom;
+            background-size: auto 76px;
+            opacity: 0.58;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(140, 83, 25, 0.1);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            padding: 8px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.92rem;
+            background: var(--surface-soft);
+            border: 1.5px solid var(--border);
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        nav a:hover {
+            background: var(--secondary);
+            border-color: var(--secondary-dark);
+            color: var(--secondary-deep);
+            transform: translateY(-1px);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 12px 30px rgba(140, 83, 25, 0.12);
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: transform 0.12s ease, background-color 0.12s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary-dark);
+            color: var(--text);
+        }
+
+        .btn-primary:hover {
+            background: #f0be82;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            border-color: var(--secondary-dark);
+            color: var(--secondary-deep);
+        }
+
+        .btn-secondary:hover {
+            background: #d5f5a8;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+        }
+
+        th,
+        td {
+            padding: 13px 15px;
+            text-align: left;
+            border-bottom: 1.5px solid var(--border);
+            vertical-align: middle;
+        }
+
+        th {
+            background: var(--secondary);
+            color: var(--secondary-deep);
+            font-weight: 800;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: var(--surface-soft);
+        }
+
+        .game-thumb {
+            width: 72px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1.5px solid var(--border);
+            display: block;
+            background: var(--surface-soft);
+        }
+
+        .action-link {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.82rem;
+            margin-right: 6px;
+            transition: transform 0.12s ease;
+        }
+
+        .action-link:hover {
+            transform: translateY(-1px);
+        }
+
+        .action-edit {
+            background: var(--primary);
+            color: var(--text);
+        }
+
+        .action-delete {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        form {
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text);
+            background: var(--surface-soft);
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            background: var(--surface);
+            border-color: var(--primary-dark);
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        button[type="submit"] {
+            padding: 10px 22px;
+            border: 1.5px solid var(--secondary-dark);
+            border-radius: 10px;
+            background: var(--secondary);
+            color: var(--secondary-deep);
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.12s ease;
+        }
+
+        button[type="submit"]:hover {
+            background: #d5f5a8;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-decor" aria-hidden="true">
+        <img class="decor-item" src="assets/ui/totem.png" alt="Totem" style="top: 9%; left: 3%; transform: rotate(-14deg);">
+        <img class="decor-item" src="assets/ui/sword.png" alt="Sword" style="top: 15%; right: 4%; transform: rotate(16deg);">
+        <img class="decor-item" src="assets/ui/totem.png" alt="Totem" style="top: 40%; left: 2.5%; transform: rotate(11deg);">
+        <img class="decor-item" src="assets/ui/sword.png" alt="Sword" style="top: 45%; right: 3%; transform: rotate(-18deg);">
+        <img class="decor-item" src="assets/ui/totem.png" alt="Totem" style="bottom: 30%; left: 4%; transform: rotate(-9deg);">
+        <img class="decor-item" src="assets/ui/sword.png" alt="Sword" style="bottom: 26%; right: 3.5%; transform: rotate(13deg);">
+        <img class="decor-item" src="assets/ui/totem.png" alt="Totem" style="bottom: 14%; left: 2.5%; transform: rotate(8deg);">
+    </div>
+
+    <div class="container">
+        <nav>
+            <div class="brand">
+                <span>Katalog Game</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.php?entity=game">Game</a>
+                <a href="index.php?entity=pembuat">Pembuat</a>
+                <a href="index.php?entity=kategori">Kategori</a>
+                <a href="index.php?entity=pemain">Pemain</a>
+            </div>
+        </nav>
+
+        <main class="card">
+            {{content}}
+        </main>
+    </div>
+
+    <footer class="footer-grass" aria-hidden="true"></footer>
+</body>
+
+</html>

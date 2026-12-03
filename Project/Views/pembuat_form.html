@@ -1,0 +1,23 @@
+<h2>{{form_title}}</h2>
+<form action="{{form_action}}" method="POST">
+    <div>
+        <label for="nama_pembuat">Nama Pembuat:</label>
+        <input id="nama_pembuat" type="text" name="nama_pembuat" value="{{nama_pembuat}}" required>
+    </div>
+    <div>
+        <label for="negara">Negara:</label>
+        <input id="negara" type="text" name="negara" value="{{negara}}" required>
+    </div>
+    <div>
+        <label for="tahun_berdiri">Tahun Berdiri:</label>
+        <input id="tahun_berdiri" type="number" name="tahun_berdiri" value="{{tahun_berdiri}}" min="1900" max="2100" required>
+    </div>
+    <div>
+        <label for="pendiri">Pendiri:</label>
+        <input id="pendiri" type="text" name="pendiri" value="{{pendiri}}" required>
+    </div>
+    <div class="form-actions">
+        <button type="submit">Simpan</button>
+        <a href="index.php?entity=pembuat&action=list" class="btn btn-primary">Batal</a>
+    </div>
+</form>
